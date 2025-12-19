@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Reconnaître les fakes news - Plateforme IA & Éducation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/bootstrap_customized.css?v=1604657945" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/home.css" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/detail-page-delivery.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cityshops.fr/themes/foogra/css/magnific-popup.css">
+    <link href="https://cityshops.fr/themes/foogra/css/custom.css?v=1605863991" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/style_v2.css?v=1750350327" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/custom_v2.css?v=1607500957" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #d1f9cd;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #333;
+        }
+
+        /* Réduire la hauteur du header */
+        .header {
+            min-height: 60px !important;
+        }
+
+        .logo_normal,
+        .logo_sticky {
+            height: 50px !important;
+            width: auto !important;
+        }
+
+        .main-menu {
+            height: 50px !important;
+        }
+
+        .header.sticky #logo img {
+            height: 40px !important;
+            width: auto !important;
+        }
+
+        .category-hero {
+            background: linear-gradient(135deg, #121921 0%, #1f2c3d 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .category-hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .category-hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .category-container {
+            padding: 60px 0;
+        }
+
+        .enseignants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .enseignant-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e6e6e6;
+        }
+
+        .enseignant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .enseignant-avatar {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ff9327 0%, #ff7b00 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 64px;
+            font-weight: 700;
+        }
+
+        .enseignant-info {
+            padding: 20px;
+        }
+
+        .enseignant-info h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #121921;
+        }
+
+        .enseignant-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .enseignant-link {
+            display: inline-block;
+            background-color: #2196f3;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .enseignant-link:hover {
+            background-color: #1976d2;
+            color: #fff;
+        }
+
+        .no-enseignants {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header clearfix element_to_stick">
+        <div class="container container-cus">
+            <div id="logo">
+                <a href="index.html">
+                    <img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_normal">
+                    <img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_sticky">
+                </a>
+            </div>
+            <a href="#0" class="open_close">
+                <i class="icon_menu"></i><span>Menu</span>
+            </a>
+            <nav class="main-menu" data-nav="1">
+                <div id="header_menu" style="background-color: #121921;">
+                    <a href="#0" class="open_close">
+                        <i class="icon_close"></i><span>Menu</span>
+                    </a>
+                </div>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li class="submenu">
+                        <a href="#0" class="show-submenu">Catégories</a>
+                        <ul>
+                            <li><a href="comprendre-information.html">Comprendre l'information</a></li>
+                            <li><a href="fakes-news.html">Reconnaître les fakes news</a></li>
+                            <li><a href="verifier-sources.html">Vérifier les sources</a></li>
+                            <li><a href="ia-medias.html">Intelligence artificielle &amp; médias</a></li>
+                            <li><a href="reseaux-desinformation.html">Réseaux sociaux &amp; désinformation</a></li>
+                            <li><a href="securite-ethique.html">Sécurité numérique &amp; éthique</a></li>
+                            <li><a href="exercices-quizz.html">Exercices &amp; quizz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="inscription.html">Poster des cours</a></li>
+                    <li><a href="login.html" style="background-color: #2196f3; color: white; padding: 5px 12px; border-radius: 4px; font-size: 14px;">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+             </div>
+    </section>
+<center>
+  <div class="container1">
+    <h1> Détecteur de Fake News</h1>
+    <p>Analysez un texte, un lien ou une image</p>
+
+    <select id="analysisType" onchange="changeInput()" style="width:100%; padding:10px; border-radius:8px;">
+        <option value="text"> Texte</option>
+        <option value="link"> Lien</option>
+        <option value="image"> Image</option>
+    </select>
+
+    <div id="textInput" style="margin-top:15px;">
+        <textarea id="newsText" placeholder="Collez un texte ici..."></textarea>
+    </div>
+
+    <div id="linkInput" style="display:none; margin-top:15px;">
+        <input type="url" id="newsLink" placeholder="https://exemple.com" style="width:100%; padding:10px; border-radius:8px;">
+    </div>
+
+    <div id="imageInput" style="display:none; margin-top:15px;">
+        <input type="file" id="newsImage" accept="image/*">
+    </div>
+
+    <button onclick="analyzeContent()">Analyser</button>
+
+    <div id="result"></div>
+</div>
+</center>
+<style>
+
+
+.container1 {
+    margin-top: 50px;
+    background: white;
+    width: 500px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5f5;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.safe {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.warning {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.score {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+
+<script>
+function changeInput() {
+    const type = document.getElementById("analysisType").value;
+    document.getElementById("textInput").style.display = type === "text" ? "block" : "none";
+    document.getElementById("linkInput").style.display = type === "link" ? "block" : "none";
+    document.getElementById("imageInput").style.display = type === "image" ? "block" : "none";
+}
+
+function analyzeContent() {
+    const type = document.getElementById("analysisType").value;
+    const resultDiv = document.getElementById("result");
+
+    let score = 100;
+    let reasons = [];
+
+    if (type === "text") {
+        const text = document.getElementById("newsText").value.toLowerCase();
+        if (!text) return alert("Veuillez entrer un texte");
+
+        const words = ["miracle", "urgent", "révélé", "choc", "guérit", "secret"];
+        words.forEach(w => {
+            if (text.includes(w)) {
+                score -= 10;
+                reasons.push(`Mot sensationnaliste : "${w}"`);
+            }
+        });
+
+        if (!text.includes("http")) {
+            score -= 20;
+            reasons.push("Aucune source détectée");
+        }
+
+    } else if (type === "link") {
+        const link = document.getElementById("newsLink").value;
+        if (!link) return alert("Veuillez entrer un lien");
+
+        const suspiciousDomains = ["blogspot", "wordpress", "facebook", "tiktok"];
+        suspiciousDomains.forEach(d => {
+            if (link.includes(d)) {
+                score -= 15;
+                reasons.push(`Source potentiellement non officielle (${d})`);
+            }
+        });
+
+        if (!link.startsWith("https")) {
+            score -= 10;
+            reasons.push("Lien non sécurisé (HTTPS absent)");
+        }
+
+    } else if (type === "image") {
+        const image = document.getElementById("newsImage").files[0];
+        if (!image) return alert("Veuillez sélectionner une image");
+
+        score -= 30;
+        reasons.push("Les images peuvent être sorties de leur contexte");
+        reasons.push("Risque de manipulation ou de montage");
+    }
+
+    if (score < 0) score = 0;
+
+    let status = "Information plutôt fiable";
+    let css = "safe";
+
+    if (score < 70) {
+        status = "Information suspecte";
+        css = "warning";
+    }
+    if (score < 40) {
+        status = "Probable fake news";
+        css = "danger";
+    }
+
+    resultDiv.className = `result ${css}`;
+    resultDiv.innerHTML = `
+        <strong>${status}</strong>
+        <div class="score">Fiabilité estimée : ${score}%</div>
+        <ul>${reasons.map(r => `<li>${r}</li>`).join("")}</ul>
+    `;
+}
+</script>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        const categoryConfig = {
+            keywords: ['fakes news', 'fake news', 'fausse information', 'désinformation', 'canular', 'hoax', 'manipulation'],
+            title: "Reconnaître les fakes news"
+        };
+
+        function isEtudiantLoggedIn() {
+            return localStorage.getItem('etudiant_user') !== null;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function filterEnseignantsByCategory(enseignants, keywords) {
+            return enseignants.filter(ens => {
+                const matiere = (ens.matiere || '').toLowerCase();
+                return keywords.some(keyword => matiere.includes(keyword.toLowerCase()));
+            });
+        }
+
+        function loadEnseignants() {
+            const users = JSON.parse(localStorage.getItem('enseignants_users') || '[]');
+            const enseignants = filterEnseignantsByCategory(users, categoryConfig.keywords);
+            
+            const enseignantsList = document.getElementById('enseignants-list');
+            
+            if (enseignants.length === 0) {
+                enseignantsList.innerHTML = '<div class="no-enseignants"><h3>Aucun enseignant disponible</h3><p>Il n\'y a pas encore d\'enseignants dans cette catégorie.</p></div>';
+                return;
+            }
+
+            enseignantsList.innerHTML = enseignants.map(ens => {
+                const initial = (ens.nom || 'E').charAt(0).toUpperCase();
+                const matiere = ens.matiere || 'Matière non spécifiée';
+                const ville = ens.ville || '';
+                
+                const coursUrl = isEtudiantLoggedIn() 
+                    ? `cours_enseignant.html?id=${ens.id}`
+                    : `login.html?redirect=${encodeURIComponent('cours_enseignant.html?id=' + ens.id)}`;
+                
+                return `
+                    <div class="enseignant-card">
+                        <div class="enseignant-avatar">${initial}</div>
+                        <div class="enseignant-info">
+                            <h3>${escapeHtml(ens.nom || 'Enseignant')}</h3>
+                            <p>${escapeHtml(matiere)}${ville ? ' - ' + escapeHtml(ville) : ''}</p>
+                            <a href="${coursUrl}" class="enseignant-link">Voir les cours</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var header = document.querySelector('.header.element_to_stick');
+            if (header) {
+                function onScroll() {
+                    if (window.scrollY > 50) {
+                        header.classList.add('sticky');
+                    } else {
+                        header.classList.remove('sticky');
+                    }
+                }
+                onScroll();
+                window.addEventListener('scroll', onScroll);
+            }
+
+            loadEnseignants();
+        });
+    </script>
+</body>
+
+</html>
+

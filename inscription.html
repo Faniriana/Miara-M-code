@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Inscription - Plateforme IA & Éducation en Afrique</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- mêmes fontes et feuilles de style que index.html -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/bootstrap_customized.css?v=1604657945" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/home.css" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/detail-page-delivery.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cityshops.fr/themes/foogra/css/magnific-popup.css">
+    <link href="https://cityshops.fr/themes/foogra/css/custom.css?v=1605863991" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/style_v2.css?v=1750350327" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/custom_v2.css?v=1607500957" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #333;
+        }
+
+        /* Réduire la hauteur du header */
+        .header {
+            min-height: 60px !important;
+        }
+
+        .logo_normal,
+        .logo_sticky {
+            height: 50px !important;
+            width: auto !important;
+        }
+
+        .main-menu {
+            height: 50px !important;
+        }
+
+        .header.sticky #logo img {
+            height: 40px !important;
+            width: auto !important;
+        }
+
+        a {
+            color: #2196f3;
+        }
+
+        a:hover {
+            color: #1976d2;
+            text-decoration: none;
+        }
+
+        /* Alignement du logo et du menu comme sur la page d'accueil */
+        .logo_normal {
+            object-fit: cover;
+            height: 79px;
+        }
+
+        .main-menu {
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header.sticky #logo img {
+            height: 60px !important;
+            width: auto !important;
+        }
+
+        .inscription-hero {
+            background: linear-gradient(135deg, #121921 0%, #1f2c3d 100%);
+            color: #fff;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .inscription-hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .inscription-hero h2 {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .inscription-main {
+            padding: 40px 0 60px;
+        }
+
+        .inscription-main h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #121921;
+        }
+
+        .inscription-box {
+            background: #fff;
+            border-radius: 6px;
+            padding: 25px 25px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+            border: 1px solid #e6e6e6;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+
+        .btn-primary-custom {
+            background-color: #ff9327;
+            border-color: #ff9327;
+            color: #fff;
+            border-radius: 4px;
+            padding: 10px 24px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #ff7b00;
+            border-color: #ff7b00;
+            color: #fff;
+        }
+
+        .form-section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #121921;
+        }
+
+        .footer {
+            border-top: 1px solid #e0e0e0;
+            padding: 25px 0;
+            font-size: 13px;
+            color: #777;
+            margin-top: 40px;
+            background-color: #fff;
+        }
+
+        .arrow-pointer {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .arrow-pointer img {
+            max-width: 80px;
+            height: auto;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e6e6e6;
+        }
+
+        .form-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            background-color: #f5f5f5;
+            border: none;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .form-tab.active {
+            background-color: #fff;
+            color: #121921;
+            border-bottom: 3px solid #ff9327;
+        }
+
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header copié à l'identique depuis index.html -->
+    <header class="header clearfix element_to_stick">
+    
+<div class="container container-cus">
+<div id="logo">
+	<a href="/">
+		<!-- Deux versions comme sur index.html : une normale et une sticky.
+		     Les CSS CityShops n'en montrent qu'une à la fois, donc visuellement tu n'as qu'un seul logo. -->
+		<img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_normal">
+		<img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_sticky">
+	</a>
+</div>
+<!-- /top_menu -->
+<a href="#0" class="open_close">
+	<i class="icon_menu"></i><span>Menu</span>
+</a>
+<nav class="main-menu" data-nav="1">
+	<div id="header_menu" style="background-color: #121921;">
+		<a href="#0" class="open_close">
+			<i class="icon_close"></i><span>Menu</span>
+		</a>
+	</div>
+	<ul>
+		<li><a href="http://localhost:8080/eboutique/">Accueil</a></li>
+		<li class="submenu">
+						<a href="#0" class="show-submenu">Catégories</a>
+					<ul><li><a href="https://cityshops.fr/alimentation">Alimentation &amp; Produits locaux</a></li><li><a href="https://cityshops.fr/restaurants">Restaurants &amp; Traiteurs</a></li><li><a href="https://cityshops.fr/habillement">Habillement &amp; Bijoux</a></li><li><a href="https://cityshops.fr/sports">Sport</a></li><li><a href="https://cityshops.fr/jouets">Loisirs &amp; jeux</a></li><li><a href="https://cityshops.fr/soin-beaute">Soin &amp; Beauté</a></li><li><a href="https://cityshops.fr/maison-jardin">Maison / Déco &amp; Jardin</a></li><li><a href="https://cityshops.fr/high-tech">High-Tech</a></li><li><a href="https://cityshops.fr/librairies">Librairies</a></li><li><a href="https://cityshops.fr/services">Services</a></li></ul>
+					</li><li><a href="inscription.html">Poster des cours</a></li><li><a href="login.html" style="background-color: #2196f3; color: white; padding: 5px 12px; border-radius: 4px; font-size: 14px;">Login</a></li>	
+	</ul>
+</nav>
+</div>
+</header>
+
+    <!-- Bandeau de présentation -->
+    <section class="inscription-hero">
+        <div class="container">
+            <h1>Jeunesse, IA et Numérique pour l'Éducation en Afrique</h1>
+            <h2>Solutions innovantes intégrant l'IA pour améliorer l'éducation et lutter contre la désinformation</h2>
+        </div>
+    </section>
+
+    <!-- Contenu principal inspiré de https://cityshops.fr/inscription -->
+    <main class="inscription-main">
+        <div class="container">
+            <div class="row">
+                <!-- Texte explicatif -->
+                <div class="col-lg-8">
+                    <div class="inscription-box">
+                        <h3>Instructions</h3>
+                        <p><strong>Jeunesse, Intelligence Artificielle et Numérique pour une éducation critique, inclusive et responsable en Afrique</strong></p>
+                        <p>Solutions numériques innovantes intégrant l'IA pour améliorer l'éducation et lutter contre la désinformation.</p>
+                        
+                        <div class="arrow-pointer">
+                            <img src="https://i.imgur.com/DxzW6sa.png" alt="Flèche vers le formulaire">
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <button id="btn-rejoindre" class="btn btn-primary-custom">Rejoindre la plateforme</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire pour enseignants uniquement -->
+                <div class="col-lg-4">
+                    <div class="inscription-box" id="formulaire-inscription">
+                        <div class="form-section-title">Inscription - Enseignants uniquement</div>
+                        
+                        <!-- Onglets pour basculer entre nouveau compte et connexion -->
+                        <div class="form-tabs">
+                            <button class="form-tab active" data-tab="inscription">Nouveau compte</button>
+                            <button class="form-tab" data-tab="connexion">Déjà inscrit</button>
+                        </div>
+
+                        <!-- Formulaire d'inscription -->
+                        <div id="form-inscription" class="form-content active">
+                            <p style="font-size:14px; margin-bottom: 20px;">Ce formulaire est réservé aux enseignants et éducateurs.</p>
+                            <form id="register-form">
+                                <div class="form-group">
+                                    <label for="nom">Nom complet</label>
+                                    <input type="text" id="nom" name="nom" class="form-control" placeholder="Votre nom complet" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" class="form-control" placeholder="Votre email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="password">Mot de passe</label>
+                                    <input type="password" id="password" name="password" class="form-control" placeholder="Votre mot de passe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tel">Téléphone</label>
+                                    <input type="text" id="tel" name="tel" class="form-control" placeholder="Votre numéro de téléphone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ville">Ville / Pays</label>
+                                    <input type="text" id="ville" name="ville" class="form-control" placeholder="Votre ville et pays">
+                                </div>
+                                <div class="form-group">
+                                    <label for="matiere">Matière enseignée</label>
+                                    <input type="text" id="matiere" name="matiere" class="form-control" placeholder="Ex: Mathématiques, Informatique...">
+                                </div>
+                                <div id="register-error" style="color: red; margin-bottom: 10px; display: none;"></div>
+                                <button type="submit" class="btn btn-primary-custom btn-block">Créer mon compte</button>
+                            </form>
+                        </div>
+
+                        <!-- Formulaire de connexion -->
+                        <div id="form-connexion" class="form-content">
+                            <p style="font-size:14px; margin-bottom: 20px;">Connectez-vous avec votre email et mot de passe.</p>
+                            <form id="login-form">
+                                <div class="form-group">
+                                    <label for="email-login">Email</label>
+                                    <input type="email" id="email-login" name="email" class="form-control" placeholder="Votre email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="password-login">Mot de passe</label>
+                                    <input type="password" id="password-login" name="password" class="form-control" placeholder="Votre mot de passe" required>
+                                </div>
+                                <div id="login-error" style="color: red; margin-bottom: 10px; display: none;"></div>
+                                <button type="submit" class="btn btn-primary-custom btn-block">Se connecter</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <div>© 2025 Plateforme IA & Éducation en Afrique - Jeunesse, Intelligence Artificielle et Numérique pour une éducation critique, inclusive et responsable</div>
+        </div>
+    </footer>
+
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Comportement similaire à index.html : navbar sticky qui change de style au scroll
+        document.addEventListener('DOMContentLoaded', function () {
+            var header = document.querySelector('.header.element_to_stick');
+            if (!header) return;
+
+            function onScroll() {
+                if (window.scrollY > 50) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+            }
+
+            onScroll();
+            window.addEventListener('scroll', onScroll);
+
+            // Scroll automatique vers le formulaire quand on clique sur "Rejoindre la plateforme"
+            var btnRejoindre = document.getElementById('btn-rejoindre');
+            var formulaire = document.getElementById('formulaire-inscription');
+            
+            if (btnRejoindre && formulaire) {
+                btnRejoindre.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    formulaire.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+
+            // Gestion des onglets inscription/connexion
+            var tabs = document.querySelectorAll('.form-tab');
+            var contents = document.querySelectorAll('.form-content');
+            
+            tabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    var targetTab = this.getAttribute('data-tab');
+                    
+                    // Retirer la classe active de tous les onglets et contenus
+                    tabs.forEach(function(t) { t.classList.remove('active'); });
+                    contents.forEach(function(c) { c.classList.remove('active'); });
+                    
+                    // Ajouter la classe active à l'onglet cliqué et son contenu correspondant
+                    this.classList.add('active');
+                    document.getElementById('form-' + targetTab).classList.add('active');
+                });
+            });
+
+            // Fonction pour générer un ID unique
+            function generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
+            }
+
+            // Fonction pour obtenir tous les utilisateurs depuis localStorage
+            function getUsers() {
+                return JSON.parse(localStorage.getItem('enseignants_users') || '[]');
+            }
+
+            // Fonction pour sauvegarder les utilisateurs dans localStorage
+            function saveUsers(users) {
+                localStorage.setItem('enseignants_users', JSON.stringify(users));
+            }
+
+            // Gestion du formulaire de connexion
+            var loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var email = document.getElementById('email-login').value.trim();
+                    var password = document.getElementById('password-login').value;
+                    var errorDiv = document.getElementById('login-error');
+                    
+                    // Réinitialiser l'erreur
+                    errorDiv.style.display = 'none';
+                    errorDiv.textContent = '';
+                    
+                    if (!email || !password) {
+                        errorDiv.textContent = 'Email et mot de passe requis';
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Récupérer les utilisateurs depuis localStorage
+                    var users = getUsers();
+                    
+                    // Chercher l'utilisateur par email
+                    var user = users.find(function(u) {
+                        return u.email === email;
+                    });
+                    
+                    if (!user) {
+                        errorDiv.textContent = 'Email ou mot de passe incorrect';
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Vérifier le mot de passe (simple comparaison pour le front-end)
+                    if (user.password !== password) {
+                        errorDiv.textContent = 'Email ou mot de passe incorrect';
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Connexion réussie - stocker les données utilisateur
+                    localStorage.setItem('enseignant_user', JSON.stringify({
+                        id: user.id,
+                        nom: user.nom,
+                        email: user.email,
+                        telephone: user.telephone || '',
+                        ville: user.ville || '',
+                        matiere: user.matiere || ''
+                    }));
+                    
+                    // Rediriger vers le profil
+                    window.location.href = 'profil_enseignant.html';
+                });
+            }
+
+            // Gestion du formulaire d'inscription
+            var registerForm = document.getElementById('register-form');
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var errorDiv = document.getElementById('register-error');
+                    
+                    // Réinitialiser l'erreur
+                    errorDiv.style.display = 'none';
+                    errorDiv.textContent = '';
+                    
+                    var nom = document.getElementById('nom').value.trim();
+                    var email = document.getElementById('email').value.trim();
+                    var password = document.getElementById('password').value;
+                    var tel = document.getElementById('tel').value.trim();
+                    var ville = document.getElementById('ville').value.trim();
+                    var matiere = document.getElementById('matiere').value.trim();
+                    
+                    // Validation
+                    if (!nom || !email || !password) {
+                        errorDiv.textContent = 'Nom, email et mot de passe requis';
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Validation email basique
+                    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        errorDiv.textContent = 'Format d\'email invalide';
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Récupérer les utilisateurs existants
+                    var users = getUsers();
+                    
+                    // Vérifier si l'email existe déjà
+                    var emailExists = users.some(function(u) {
+                        return u.email === email;
+                    });
+                    
+                    if (emailExists) {
+                        errorDiv.textContent = 'Cet email est déjà utilisé';
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Créer le nouvel utilisateur
+                    var newUser = {
+                        id: generateId(),
+                        nom: nom,
+                        email: email,
+                        password: password, // En production, il faudrait hasher le mot de passe
+                        telephone: tel,
+                        ville: ville,
+                        matiere: matiere,
+                        date_creation: new Date().toISOString()
+                    };
+                    
+                    // Ajouter l'utilisateur à la liste
+                    users.push(newUser);
+                    saveUsers(users);
+                    
+                    // Stocker les données utilisateur pour la session
+                    localStorage.setItem('enseignant_user', JSON.stringify({
+                        id: newUser.id,
+                        nom: newUser.nom,
+                        email: newUser.email,
+                        telephone: newUser.telephone,
+                        ville: newUser.ville,
+                        matiere: newUser.matiere
+                    }));
+                    
+                    // Rediriger vers le profil
+                    window.location.href = 'profil_enseignant.html';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+

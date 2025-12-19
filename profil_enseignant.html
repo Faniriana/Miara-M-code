@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Profil Enseignant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- mêmes fontes et feuilles de style que index.html -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/bootstrap_customized.css?v=1604657945" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/home.css" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/detail-page-delivery.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cityshops.fr/themes/foogra/css/magnific-popup.css">
+    <link href="https://cityshops.fr/themes/foogra/css/custom.css?v=1605863991" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/style_v2.css?v=1750350327" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/custom_v2.css?v=1607500957" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #e8e8e8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #333;
+            padding-top: 0;
+        }
+
+        /* Réduire la hauteur du header */
+        .header {
+            min-height: 60px !important;
+        }
+
+        .logo_normal,
+        .logo_sticky {
+            height: 50px !important;
+            width: auto !important;
+        }
+
+        .main-menu {
+            height: 50px !important;
+        }
+
+        .header.sticky #logo img {
+            height: 40px !important;
+            width: auto !important;
+        }
+
+        /* Alignement du logo et du menu comme sur la page d'accueil */
+        .logo_normal {
+            object-fit: cover;
+            height: 79px;
+        }
+
+        .main-menu {
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header.sticky #logo img {
+            height: 60px !important;
+            width: auto !important;
+        }
+
+        /* Changement de background-color du navbar au scroll */
+        .header {
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+        }
+
+        .header.sticky {
+            background-color: #121921 !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profil-container {
+            padding: 100px 0 60px;
+            margin-top: 0;
+        }
+
+        .profil-header {
+            background: linear-gradient(135deg, #121921 0%, #1f2c3d 100%);
+            color: #fff;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .profil-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+            border: 1px solid #e6e6e6;
+        }
+
+        .profil-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #121921;
+            border-bottom: 2px solid #ff9327;
+            padding-bottom: 10px;
+        }
+
+        .profil-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profil-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9327 0%, #ff7b00 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-right: 20px;
+        }
+
+        .profil-details h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #121921;
+        }
+
+        .profil-details p {
+            color: #666;
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            border-left: 4px solid #ff9327;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff9327;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .btn-action {
+            background-color: #ff9327;
+            border-color: #ff9327;
+            color: #fff;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-action:hover {
+            background-color: #ff7b00;
+            border-color: #ff7b00;
+            color: #fff;
+        }
+
+        .btn-secondary-action {
+            background-color: #2196f3;
+            border-color: #2196f3;
+            color: #fff;
+        }
+
+        .btn-secondary-action:hover {
+            background-color: #1976d2;
+            border-color: #1976d2;
+        }
+
+        .cours-list, .exercices-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cours-item, .exercice-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #2196f3;
+        }
+
+        .cours-item h4, .exercice-item h4 {
+            margin: 0;
+            font-size: 16px;
+            color: #121921;
+        }
+
+        .cours-item p, .exercice-item p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: #4caf50;
+            color: #fff;
+        }
+
+        .badge-warning {
+            background-color: #ff9800;
+            color: #fff;
+        }
+
+        .tabs-menu {
+            display: flex;
+            border-bottom: 2px solid #e6e6e6;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #121921;
+            border-bottom-color: #ff9327;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Styles pour les modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e6e6e6;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 24px;
+            color: #121921;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 6px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-area:hover {
+            border-color: #2196f3;
+            background-color: #f5f9ff;
+        }
+
+        .file-upload-area.dragover {
+            border-color: #2196f3;
+            background-color: #e3f2fd;
+        }
+
+        .file-list {
+            margin-top: 15px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .file-item span {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .file-item button {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .file-item button:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header copié à l'identique depuis index.html -->
+    <header class="header clearfix element_to_stick">
+    
+<div class="container container-cus">
+<div id="logo">
+	<a href="/">
+		<img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_normal">
+		<img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_sticky">
+	</a>
+</div>
+<!-- /top_menu -->
+<a href="#0" class="open_close">
+	<i class="icon_menu"></i><span>Menu</span>
+</a>
+<nav class="main-menu" data-nav="1">
+	<div id="header_menu" style="background-color: #121921;">
+		<a href="#0" class="open_close">
+			<i class="icon_close"></i><span>Menu</span>
+		</a>
+	</div>
+	<ul>
+		<li><a href="profil_enseignant.html" style="background-color: #ff9327; color: white; padding: 5px 12px; border-radius: 4px; font-size: 14px;" id="user-name-link">Profil</a></li>
+		<li><a href="index.html" style="background-color: #e74c3c; color: white; padding: 5px 12px; border-radius: 4px; font-size: 14px;" id="logout-link">Déconnexion</a></li>
+	</ul>
+</nav>
+</div>
+</header>
+
+
+    <!-- Contenu principal -->
+    <main class="profil-container">
+        <div class="container">
+            <div class="row">
+                <!-- Colonne principale -->
+                <div class="col-lg-9">
+                    <!-- Menu des onglets -->
+                    <div class="profil-card">
+                        <div class="tabs-menu">
+                            <button class="tab-btn active" data-tab="cours">Mes Cours</button>
+                            <button class="tab-btn" data-tab="exercices">Mes Exercices</button>
+                            <button class="tab-btn" data-tab="corrections">Corrections</button>
+                            <button class="tab-btn" data-tab="messages">Messages</button>
+                        </div>
+
+                        <!-- Onglet Mes Cours -->
+                        <div id="tab-cours" class="tab-content active">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3>Mes Cours</h3>
+                                <button class="btn btn-action" id="btn-nouveau-cours">+ Nouveau Cours</button>
+                            </div>
+                            <ul class="cours-list" id="cours-list">
+                                <li class="cours-item">
+                                    <div>
+                                        <h4>Aucun cours créé</h4>
+                                        <p>Créez votre premier cours pour commencer</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Onglet Mes Exercices -->
+                        <div id="tab-exercices" class="tab-content">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3>Mes Exercices</h3>
+                                <button class="btn btn-action">+ Nouvel Exercice</button>
+                            </div>
+                            <ul class="exercices-list" id="exercices-list">
+                                <li class="exercice-item">
+                                    <div>
+                                        <h4>Aucun exercice créé</h4>
+                                        <p>Créez votre premier exercice</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Onglet Corrections -->
+                        <div id="tab-corrections" class="tab-content">
+                            <h3>Corrections en attente</h3>
+                            <ul class="exercices-list" id="corrections-list">
+                                <li class="exercice-item">
+                                    <div>
+                                        <h4>Aucune soumission à corriger</h4>
+                                        <p>Toutes les corrections sont à jour</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Onglet Messages -->
+                        <div id="tab-messages" class="tab-content">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3>Messages</h3>
+                                <button class="btn btn-action" id="btn-nouveau-message-ens">+ Nouveau Message</button>
+                            </div>
+                            <div id="messages-container">
+                                <div style="padding: 20px; text-align: center; color: #999;">
+                                    <p>Aucun message</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne latérale -->
+                <div class="col-lg-3">
+                    <!-- Informations du profil -->
+                    <div class="profil-card">
+                        <div class="profil-info">
+                            <div class="profil-avatar" id="profil-avatar">
+                                ?
+                            </div>
+                            <div class="profil-details">
+                                <h2 id="profil-nom">Chargement...</h2>
+                                <p id="profil-email">Chargement...</p>
+                                <p id="profil-telephone" style="margin-top: 5px; display: none;"></p>
+                                <p id="profil-ville" style="margin-top: 5px; display: none;"></p>
+                                <p id="profil-matiere" style="margin-top: 5px; display: none;"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistiques -->
+                    <div class="profil-card">
+                        <h3>Statistiques</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="number" id="stat-cours">0</div>
+                                <div class="label">Cours créés</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number">0</div>
+                                <div class="label">Étudiants</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number" id="stat-exercices">0</div>
+                                <div class="label">Exercices</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number" id="stat-corrections">0</div>
+                                <div class="label">À corriger</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions rapides -->
+                    <div class="profil-card">
+                        <h3>Actions rapides</h3>
+                        <button class="btn btn-action btn-block" id="btn-envoyer-cours">Envoyer un cours</button>
+                        <button class="btn btn-action btn-secondary-action btn-block">Créer un exercice</button>
+                        <button class="btn btn-action btn-secondary-action btn-block">Voir mes étudiants</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" style="border-top: 1px solid #e0e0e0; padding: 25px 0; font-size: 13px; color: #777; margin-top: 40px; background-color: #fff;">
+        <div class="container text-center">
+            <div>© 2025 Plateforme IA & Éducation en Afrique - Jeunesse, Intelligence Artificielle et Numérique pour une éducation critique, inclusive et responsable</div>
+        </div>
+    </footer>
+
+    <!-- Modal Nouveau Cours -->
+    <div class="modal-overlay" id="modal-nouveau-cours">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Créer un nouveau cours</h3>
+                <button class="modal-close" onclick="closeModal('modal-nouveau-cours')">&times;</button>
+            </div>
+            <form id="form-nouveau-cours">
+                <div class="form-group">
+                    <label for="cours-titre">Titre du cours *</label>
+                    <input type="text" id="cours-titre" class="form-control" placeholder="Ex: Introduction à l'IA" required>
+                </div>
+                <div class="form-group">
+                    <label for="cours-contenu">Description du cours *</label>
+                    <textarea id="cours-contenu" class="form-control" rows="4" placeholder="Décrivez le contenu de votre cours..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Fichiers (vidéo, PDF, images)</label>
+                    <div class="file-upload-area" id="file-upload-area">
+                        <p>📎 Glissez-déposez vos fichiers ici ou cliquez pour sélectionner</p>
+                        <p style="font-size: 12px; color: #999; margin-top: 5px;">Formats acceptés: vidéo, PDF, images</p>
+                        <input type="file" id="file-input" multiple accept="video/*,application/pdf,image/*" style="display: none;">
+                    </div>
+                    <div class="file-list" id="file-list"></div>
+                </div>
+                <div id="cours-error" style="color: red; margin-bottom: 10px; display: none;"></div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-nouveau-cours')">Annuler</button>
+                    <button type="submit" class="btn btn-action">Créer le cours</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Envoyer un cours -->
+    <div class="modal-overlay" id="modal-envoyer-cours">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Envoyer un cours à des élèves</h3>
+                <button class="modal-close" onclick="closeModal('modal-envoyer-cours')">&times;</button>
+            </div>
+            <form id="form-envoyer-cours">
+                <div class="form-group">
+                    <label for="cours-select">Sélectionner un cours *</label>
+                    <select id="cours-select" class="form-control" required>
+                        <option value="">-- Choisir un cours --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eleves-select">Sélectionner les élèves *</label>
+                    <div id="eleves-list" style="max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+                        <p style="color: #999; font-size: 14px; margin: 0;">Aucun élève disponible. Les élèves doivent s'inscrire pour recevoir des cours.</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message-envoi">Message (optionnel)</label>
+                    <textarea id="message-envoi" class="form-control" rows="3" placeholder="Ajoutez un message pour vos élèves..."></textarea>
+                </div>
+                <div id="envoi-error" style="color: red; margin-bottom: 10px; display: none;"></div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-envoyer-cours')">Annuler</button>
+                    <button type="submit" class="btn btn-action">Envoyer le cours</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nouveau Message Enseignant -->
+    <div class="modal-overlay" id="modal-nouveau-message-ens">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Envoyer un message</h3>
+                <button class="modal-close" onclick="closeModal('modal-nouveau-message-ens')">&times;</button>
+            </div>
+            <form id="form-nouveau-message-ens">
+                <div class="form-group">
+                    <label for="destinataire-select-ens">Destinataire (Étudiant) *</label>
+                    <select id="destinataire-select-ens" class="form-control" required>
+                        <option value="">-- Choisir un étudiant --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message-contenu-ens">Message *</label>
+                    <textarea id="message-contenu-ens" class="form-control" rows="5" placeholder="Tapez votre message..." required></textarea>
+                </div>
+                <div id="message-error-ens" style="color: red; margin-bottom: 10px; display: none;"></div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-nouveau-message-ens')">Annuler</button>
+                    <button type="submit" class="btn btn-action">Envoyer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Vérifier si l'utilisateur est connecté
+        function checkAuth() {
+            const userData = localStorage.getItem('enseignant_user');
+            if (!userData) {
+                window.location.href = 'inscription.html';
+                return null;
+            }
+            return JSON.parse(userData);
+        }
+
+        // Charger les données du profil
+        function loadProfile() {
+            const user = checkAuth();
+            if (!user) return;
+
+            // Afficher le nom dans le header
+            const userNameLink = document.getElementById('user-name-link');
+            if (userNameLink) {
+                userNameLink.textContent = user.nom || 'Profil';
+            }
+
+            // Afficher les informations du profil
+            const profilNom = document.getElementById('profil-nom');
+            const profilEmail = document.getElementById('profil-email');
+            const profilTelephone = document.getElementById('profil-telephone');
+            const profilVille = document.getElementById('profil-ville');
+            const profilMatiere = document.getElementById('profil-matiere');
+            const profilAvatar = document.getElementById('profil-avatar');
+
+            if (profilNom) {
+                profilNom.textContent = user.nom || 'Utilisateur';
+            }
+            if (profilEmail) {
+                profilEmail.textContent = user.email || '';
+            }
+            if (profilTelephone && user.telephone) {
+                profilTelephone.textContent = '📞 ' + user.telephone;
+                profilTelephone.style.display = 'block';
+            }
+            if (profilVille && user.ville) {
+                profilVille.textContent = '📍 ' + user.ville;
+                profilVille.style.display = 'block';
+            }
+            if (profilMatiere && user.matiere) {
+                profilMatiere.textContent = '📚 ' + user.matiere;
+                profilMatiere.style.display = 'block';
+            }
+            if (profilAvatar) {
+                const initial = (user.nom || 'U').charAt(0).toUpperCase();
+                profilAvatar.textContent = initial;
+            }
+
+            // Charger les données depuis localStorage
+            loadCours();
+            loadExercices();
+            loadCorrections();
+            loadMessages();
+        }
+
+        // Charger les cours depuis localStorage
+        function loadCours() {
+            const user = checkAuth();
+            if (!user) return;
+            
+            const allCours = JSON.parse(localStorage.getItem('enseignant_cours') || '[]');
+            // Filtrer les cours de l'enseignant connecté
+            const cours = allCours.filter(c => c.enseignant_id === user.id);
+            const coursList = document.getElementById('cours-list');
+            
+            if (coursList) {
+                if (cours.length === 0) {
+                    coursList.innerHTML = '<li class="cours-item"><div><h4>Aucun cours créé</h4><p>Créez votre premier cours pour commencer</p></div></li>';
+                } else {
+                    coursList.innerHTML = cours.map(c => `
+                        <li class="cours-item">
+                            <div>
+                                <h4>${escapeHtml(c.titre || 'Sans titre')}</h4>
+                                <p>Créé le ${formatDate(c.date_creation)}</p>
+                            </div>
+                            <div>
+                                <span class="badge badge-success">Actif</span>
+                            </div>
+                        </li>
+                    `).join('');
+                }
+                document.getElementById('stat-cours').textContent = cours.length;
+            }
+        }
+
+        // Charger les exercices depuis localStorage
+        function loadExercices() {
+            const exercices = JSON.parse(localStorage.getItem('enseignant_exercices') || '[]');
+            const exercicesList = document.getElementById('exercices-list');
+            
+            if (exercicesList) {
+                if (exercices.length === 0) {
+                    exercicesList.innerHTML = '<li class="exercice-item"><div><h4>Aucun exercice créé</h4><p>Créez votre premier exercice</p></div></li>';
+                } else {
+                    exercicesList.innerHTML = exercices.map(ex => `
+                        <li class="exercice-item">
+                            <div>
+                                <h4>${escapeHtml(ex.titre || 'Sans titre')}</h4>
+                                <p>Cours : ${escapeHtml(ex.cours_titre || 'Non spécifié')}</p>
+                            </div>
+                            <div>
+                                <span class="badge badge-warning">En attente</span>
+                            </div>
+                        </li>
+                    `).join('');
+                }
+                document.getElementById('stat-exercices').textContent = exercices.length;
+            }
+        }
+
+        // Charger les messages depuis localStorage
+        function loadMessages() {
+            const user = JSON.parse(localStorage.getItem('enseignant_user'));
+            if (!user) return;
+
+            const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+            const messagesContainer = document.getElementById('messages-container');
+            const eleves = JSON.parse(localStorage.getItem('etudiants_users') || '[]');
+            
+            // Filtrer les messages où l'enseignant est expéditeur ou destinataire
+            const userMessages = messages.filter(m => 
+                (m.from_type === 'enseignant' && m.from_id === user.id) ||
+                (m.to_type === 'enseignant' && m.to_id === user.id)
+            );
+
+            if (userMessages.length === 0) {
+                messagesContainer.innerHTML = '<div style="padding: 20px; text-align: center; color: #999;"><p>Aucun message</p></div>';
+                return;
+            }
+
+            // Trier par date (plus récent en premier)
+            userMessages.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            let html = '';
+            userMessages.forEach(msg => {
+                const isSent = msg.from_type === 'enseignant' && msg.from_id === user.id;
+                const destinataire = isSent 
+                    ? eleves.find(e => e.id === msg.to_id)
+                    : eleves.find(e => e.id === msg.from_id);
+                const destinataireNom = destinataire ? (destinataire.nom || destinataire.email) : 'Étudiant inconnu';
+                const date = new Date(msg.date).toLocaleDateString('fr-FR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                html += '<div class="message-item" style="background: ' + (isSent ? '#e8f5e9' : '#e3f2fd') + '; border-left: 4px solid ' + (isSent ? '#4caf50' : '#2196f3') + '; padding: 15px; border-radius: 6px; margin-bottom: 15px;">';
+                html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">';
+                html += '<strong style="color: #121921;">' + (isSent ? 'À: ' : 'De: ') + escapeHtml(destinataireNom) + '</strong>';
+                html += '<span style="color: #999; font-size: 12px;">' + date + '</span>';
+                html += '</div>';
+                html += '<div style="color: #666; font-size: 14px; line-height: 1.6;">' + escapeHtml(msg.contenu) + '</div>';
+                html += '</div>';
+            });
+
+            messagesContainer.innerHTML = html;
+        }
+
+        // Charger les étudiants pour le select
+        function loadElevesForMessage() {
+            const eleves = JSON.parse(localStorage.getItem('etudiants_users') || '[]');
+            const select = document.getElementById('destinataire-select-ens');
+            
+            select.innerHTML = '<option value="">-- Choisir un étudiant --</option>';
+            eleves.forEach(eleve => {
+                const option = document.createElement('option');
+                option.value = eleve.id;
+                option.textContent = eleve.nom || eleve.email;
+                select.appendChild(option);
+            });
+        }
+
+        // Charger les corrections depuis localStorage
+        function loadCorrections() {
+            const corrections = JSON.parse(localStorage.getItem('enseignant_corrections') || '[]');
+            const correctionsList = document.getElementById('corrections-list');
+            
+            if (correctionsList) {
+                if (corrections.length === 0) {
+                    correctionsList.innerHTML = '<li class="exercice-item"><div><h4>Aucune soumission à corriger</h4><p>Toutes les corrections sont à jour</p></div></li>';
+                } else {
+                    correctionsList.innerHTML = corrections.map(c => `
+                        <li class="exercice-item">
+                            <div>
+                                <h4>Étudiant : ${escapeHtml(c.etudiant_nom || 'Inconnu')}</h4>
+                                <p>Exercice : ${escapeHtml(c.exercice_titre || 'Sans titre')} | Soumis le ${formatDate(c.date_soumission)}</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-action btn-secondary-action">Corriger</button>
+                            </div>
+                        </li>
+                    `).join('');
+                }
+                document.getElementById('stat-corrections').textContent = corrections.length;
+            }
+        }
+
+        // Fonction utilitaire pour échapper le HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Fonction pour formater la date
+        function formatDate(dateString) {
+            if (!dateString) return 'Date inconnue';
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('fr-FR');
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        // Gestion de la déconnexion
+        const logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('enseignant_user');
+                localStorage.removeItem('enseignant_cours');
+                localStorage.removeItem('enseignant_exercices');
+                localStorage.removeItem('enseignant_corrections');
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Gestion des modals
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Fermer les modals en cliquant sur l'overlay
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Ouvrir modal Nouveau Cours
+        document.getElementById('btn-nouveau-cours').addEventListener('click', function() {
+            openModal('modal-nouveau-cours');
+        });
+
+        // Ouvrir modal Envoyer un cours
+        document.getElementById('btn-envoyer-cours').addEventListener('click', function() {
+            loadCoursForEnvoi();
+            loadElevesForEnvoi();
+            openModal('modal-envoyer-cours');
+        });
+
+        // Gestion de l'upload de fichiers
+        const fileUploadArea = document.getElementById('file-upload-area');
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+        let selectedFiles = [];
+
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', function(e) {
+            handleFiles(e.target.files);
+        });
+
+        fileUploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+        });
+
+        fileUploadArea.addEventListener('dragleave', function() {
+            fileUploadArea.classList.remove('dragover');
+        });
+
+        fileUploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (!selectedFiles.find(f => f.name === file.name && f.size === file.size)) {
+                    selectedFiles.push(file);
+                    displayFile(file);
+                }
+            });
+        }
+
+        function displayFile(file) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
+                <span>📄 ${file.name} (${formatFileSize(file.size)})</span>
+                <button type="button" onclick="removeFile('${file.name}', ${file.size})">Supprimer</button>
+            `;
+            fileList.appendChild(fileItem);
+        }
+
+        function removeFile(name, size) {
+            selectedFiles = selectedFiles.filter(f => !(f.name === name && f.size === size));
+            fileList.innerHTML = '';
+            selectedFiles.forEach(displayFile);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        // Formulaire Nouveau Cours
+        document.getElementById('form-nouveau-cours').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const titre = document.getElementById('cours-titre').value.trim();
+            const contenu = document.getElementById('cours-contenu').value.trim();
+            const errorDiv = document.getElementById('cours-error');
+
+            if (!titre || !contenu) {
+                errorDiv.textContent = 'Veuillez remplir tous les champs obligatoires';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            const user = JSON.parse(localStorage.getItem('enseignant_user'));
+            if (!user) {
+                errorDiv.textContent = 'Erreur: utilisateur non connecté';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Convertir les fichiers en base64 pour le stockage
+            const filesData = [];
+            let filesProcessed = 0;
+            const totalFiles = selectedFiles.length;
+
+            if (selectedFiles.length === 0) {
+                saveCours(titre, contenu, filesData);
+                return;
+            }
+
+            selectedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    filesData.push({
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: e.target.result
+                    });
+                    filesProcessed++;
+                    if (filesProcessed === totalFiles) {
+                        saveCours(titre, contenu, filesData);
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        function saveCours(titre, contenu, filesData) {
+            const user = JSON.parse(localStorage.getItem('enseignant_user'));
+            const cours = JSON.parse(localStorage.getItem('enseignant_cours') || '[]');
+            
+            const newCours = {
+                id: Date.now().toString(),
+                enseignant_id: user.id,
+                titre: titre,
+                contenu: contenu,
+                fichiers: filesData,
+                date_creation: new Date().toISOString()
+            };
+
+            cours.push(newCours);
+            localStorage.setItem('enseignant_cours', JSON.stringify(cours));
+            
+            alert('Cours créé avec succès !');
+            closeModal('modal-nouveau-cours');
+            document.getElementById('form-nouveau-cours').reset();
+            selectedFiles = [];
+            fileList.innerHTML = '';
+            loadCours();
+        }
+
+        // Charger les cours pour l'envoi
+        function loadCoursForEnvoi() {
+            const user = JSON.parse(localStorage.getItem('enseignant_user'));
+            const cours = JSON.parse(localStorage.getItem('enseignant_cours') || '[]');
+            const userCours = cours.filter(c => c.enseignant_id === user.id);
+            const select = document.getElementById('cours-select');
+            
+            select.innerHTML = '<option value="">-- Choisir un cours --</option>';
+            userCours.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = c.titre;
+                select.appendChild(option);
+            });
+        }
+
+        // Charger les élèves pour l'envoi
+        function loadElevesForEnvoi() {
+            const eleves = JSON.parse(localStorage.getItem('etudiants_users') || '[]');
+            const elevesList = document.getElementById('eleves-list');
+            
+            if (eleves.length === 0) {
+                elevesList.innerHTML = '<p style="color: #999; font-size: 14px; margin: 0;">Aucun élève disponible. Les élèves doivent s\'inscrire pour recevoir des cours.</p>';
+                return;
+            }
+
+            elevesList.innerHTML = '';
+            eleves.forEach(eleve => {
+                const checkbox = document.createElement('div');
+                checkbox.style.marginBottom = '8px';
+                checkbox.innerHTML = `
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" value="${eleve.id}" class="eleve-checkbox" style="margin-right: 8px;">
+                        <span>${eleve.nom || eleve.email}</span>
+                    </label>
+                `;
+                elevesList.appendChild(checkbox);
+            });
+        }
+
+        // Formulaire Envoyer un cours
+        document.getElementById('form-envoyer-cours').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const coursId = document.getElementById('cours-select').value;
+            const message = document.getElementById('message-envoi').value.trim();
+            const errorDiv = document.getElementById('envoi-error');
+            const checkboxes = document.querySelectorAll('.eleve-checkbox:checked');
+
+            if (!coursId) {
+                errorDiv.textContent = 'Veuillez sélectionner un cours';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (checkboxes.length === 0) {
+                errorDiv.textContent = 'Veuillez sélectionner au moins un élève';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            const elevesIds = Array.from(checkboxes).map(cb => cb.value);
+            const envois = JSON.parse(localStorage.getItem('cours_envois') || '[]');
+
+            elevesIds.forEach(eleveId => {
+                envois.push({
+                    id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+                    cours_id: coursId,
+                    eleve_id: eleveId,
+                    message: message,
+                    date_envoi: new Date().toISOString(),
+                    lu: false
+                });
+            });
+
+            localStorage.setItem('cours_envois', JSON.stringify(envois));
+            
+            alert('Cours envoyé avec succès à ' + elevesIds.length + ' élève(s) !');
+            closeModal('modal-envoyer-cours');
+            document.getElementById('form-envoyer-cours').reset();
+        });
+
+        // Comportement similaire à index.html : navbar sticky qui change de style au scroll
+        document.addEventListener('DOMContentLoaded', function () {
+            var header = document.querySelector('.header.element_to_stick');
+            if (!header) return;
+
+            function onScroll() {
+                if (window.scrollY > 50) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+            }
+
+            onScroll();
+            window.addEventListener('scroll', onScroll);
+
+            // Charger le profil
+            loadProfile();
+
+            // Gestion des onglets
+            var tabButtons = document.querySelectorAll('.tab-btn');
+            var tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var targetTab = this.getAttribute('data-tab');
+                    
+                    // Retirer la classe active de tous les boutons et contenus
+                    tabButtons.forEach(function(b) { b.classList.remove('active'); });
+                    tabContents.forEach(function(c) { c.classList.remove('active'); });
+                    
+                    // Ajouter la classe active au bouton cliqué et son contenu
+                    this.classList.add('active');
+                    document.getElementById('tab-' + targetTab).classList.add('active');
+                    
+                    // Recharger les messages si on clique sur l'onglet messages
+                    if (targetTab === 'messages') {
+                        loadMessages();
+                    }
+                });
+            });
+
+            // Ouvrir modal nouveau message
+            document.getElementById('btn-nouveau-message-ens').addEventListener('click', function() {
+                loadElevesForMessage();
+                openModal('modal-nouveau-message-ens');
+            });
+
+            // Fermer modal en cliquant sur overlay
+            document.getElementById('modal-nouveau-message-ens').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal('modal-nouveau-message-ens');
+                }
+            });
+
+            // Formulaire nouveau message enseignant
+            document.getElementById('form-nouveau-message-ens').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const user = checkAuth();
+                if (!user) return;
+
+                const destinataireId = document.getElementById('destinataire-select-ens').value;
+                const contenu = document.getElementById('message-contenu-ens').value.trim();
+                const errorDiv = document.getElementById('message-error-ens');
+
+                if (!destinataireId || !contenu) {
+                    errorDiv.textContent = 'Veuillez remplir tous les champs';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+                const newMessage = {
+                    id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+                    from_type: 'enseignant',
+                    from_id: user.id,
+                    to_type: 'etudiant',
+                    to_id: destinataireId,
+                    contenu: contenu,
+                    date: new Date().toISOString(),
+                    lu: false
+                };
+
+                messages.push(newMessage);
+                localStorage.setItem('messages', JSON.stringify(messages));
+
+                alert('Message envoyé avec succès !');
+                closeModal('modal-nouveau-message-ens');
+                document.getElementById('form-nouveau-message-ens').reset();
+                loadMessages();
+            });
+        });
+    </script>
+</body>
+
+</html>

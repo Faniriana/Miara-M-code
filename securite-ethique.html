@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Sécurité numérique & éthique - Plateforme IA & Éducation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/bootstrap_customized.css?v=1604657945" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/home.css" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/detail-page-delivery.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cityshops.fr/themes/foogra/css/magnific-popup.css">
+    <link href="https://cityshops.fr/themes/foogra/css/custom.css?v=1605863991" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/style_v2.css?v=1750350327" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/custom_v2.css?v=1607500957" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #333;
+        }
+
+        /* Navigation sobre */
+        .header {
+            min-height: 60px !important;
+            background: #121921;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo_normal, .logo_sticky {
+            height: 50px !important;
+            width: auto !important;
+        }
+
+        .main-menu {
+            height: 50px !important;
+        }
+
+        .header.sticky #logo img {
+            height: 40px !important;
+            width: auto !important;
+        }
+
+        .main-menu ul li a {
+            color: #0e0d0d ;
+            font-weight: 500;
+            padding: 10px 15px !important;
+            transition: background 0.3s;
+        }
+
+        .main-menu ul li a:hover {
+            background: rgba(255,255,255,0.1) !important;
+            border-radius: 4px;
+        }
+
+        .main-menu ul li .login-btn {
+            background: #2196f3 !important;
+            color: white !important;
+            padding: 8px 16px !important;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .category-hero {
+            background: linear-gradient(135deg, #121921 0%, #1f2c3d 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .category-hero h1 { font-size: 36px; font-weight: 700; margin-bottom: 15px; }
+        .category-hero p { font-size: 18px; opacity: 0.9; max-width: 800px; margin: 0 auto; }
+
+        .category-container { padding: 60px 0; }
+
+        /* Coach Sécurité */
+        .coach-securite-section {
+            background: linear-gradient(135deg, #4367aa 0%, #2a5298 100%);
+            color: #fff;
+            padding: 80px ;
+           
+     
+            text-align: center;
+        }
+
+        .coach-container { max-width: 900px; margin: 0 auto; }
+        .coach-title { font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+        .coach-subtitle { font-size: 20px; opacity: 0.95; margin-bottom: 30px; }
+
+        .diagnostic-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 25px;
+        }
+
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-label { display: block; font-weight: 600; margin-bottom: 8px; color: #fff; }
+        .input-field {
+            width: 100%; padding: 15px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.9); color: #333; font-size: 16px; font-family: inherit;
+            transition: border-color 0.3s; box-sizing: border-box;
+        }
+        .input-field:focus { outline: none; border-color: #4facfe; box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1); }
+
+        .diagnostic-btn {
+            background: linear-gradient(135deg, #00c851, #007e33); color: white; border: none;
+            padding: 15px 40px; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 4px 15px rgba(0, 200, 81, 0.4);
+        }
+        .diagnostic-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 200, 81, 0.6); }
+        .diagnostic-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .loading-spinner {
+            display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .resultat-container {
+            margin-top: 25px; padding: 20px; border-radius: 12px; display: none;
+        }
+        .resultat-securise { background: rgba(40, 167, 69, 0.2); border: 2px solid #28a745; }
+        .resultat-moyen { background: rgba(255, 193, 7, 0.2); border: 2px solid #ffc107; }
+        .resultat-faible { background: rgba(220, 53, 69, 0.2); border: 2px solid #dc3545; }
+
+        .resultat-titre { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+        .resultat-details { font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+        .conseils-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+        .conseil-item { background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; text-align: left; }
+
+        .scenario-section { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 25px; margin-top: 30px; }
+        .scenario-titre { font-size: 22px; font-weight: 600; margin-bottom: 15px; }
+        .scenario-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 15px; }
+        .scenario-btn {
+            background: #ff6b6b; color: white; border: none; padding: 12px 24px;
+            border-radius: 25px; cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .scenario-btn:hover { background: #ee5a24; transform: translateY(-1px); }
+
+        /* Enseignants */
+        .enseignants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+        .enseignant-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e6e6e6; }
+        .enseignant-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+        .enseignant-avatar { width: 100%; height: 200px; background: linear-gradient(135deg, #ff9327 0%, #ff7b00 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 64px; font-weight: 700; }
+        .enseignant-info { padding: 20px; }
+        .enseignant-info h3 { font-size: 20px; margin-bottom: 8px; color: #121921; }
+        .enseignant-info p { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .enseignant-link { display: inline-block; background-color: #2196f3; color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px; transition: background-color 0.3s; }
+        .enseignant-link:hover { background-color: #1976d2; color: #fff; }
+        .no-enseignants { text-align: center; padding: 60px 20px; color: #999; }
+    </style>
+</head>
+
+<body>
+    <header class="header clearfix element_to_stick">
+        <div class="container container-cus">
+            <div id="logo">
+                <a href="index.html">
+                    <img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="Logo" class="logo_normal">
+                    <img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="Logo" class="logo_sticky">
+                </a>
+            </div>
+            <a href="#0" class="open_close"><i class="icon_menu"></i><span>Menu</span></a>
+            <nav class="main-menu" data-nav="1">
+                <div id="header_menu" style="background-color: #121921;">
+                    <a href="#0" class="open_close"><i class="icon_close"></i><span>Fermer</span></a>
+                </div>
+                <ul>
+                    <li ><a href="index.html" style="color: white;">Accueil</a></li>
+                    <li class="submenu">
+                        <a href="#0" class="show-submenu"style="color: white;">Catégories</a>
+                        <ul>
+                            <li><a href="comprendre-information.html">Comprendre l'information</a></li>
+                            <li><a href="fakes-news.html">Reconnaître les fakes news</a></li>
+                            <li><a href="verifier-sources.html">Vérifier les sources</a></li>
+                            <li><a href="ia-medias.html">Intelligence artificielle & médias</a></li>
+                            <li><a href="reseaux-desinformation.html">Réseaux sociaux & désinformation</a></li>
+                            <li><a href="securite-ethique.html">Sécurité numérique & éthique</a></li>
+                            <li><a href="exercices-quizz.html">Exercices & quizz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="inscription.html" style="color: white;">Poster des cours</a></li>
+                    <li><a href="login.html" class="login-btn">login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            <h1>Sécurité numérique & éthique</h1>
+            <p>Apprenez les principes de sécurité numérique et d'éthique dans le monde digital. Développez des compétences pour protéger vos données et naviguer de manière responsable.</p>
+        </div>
+    </section>
+
+    <section class="coach-securite-section">
+        <div class="coach-container">
+            <h2 class="coach-title">Coach sécurité numérique</h2>
+            <p class="coach-subtitle">Diagnostic précis de vos mots de passe et paramètres + conseils personnalisés</p>
+            
+            <div class="diagnostic-container">
+                <div class="input-group">
+                    <label class="input-label">Votre mot de passe actuel</label>
+                    <input type="password" class="input-field" id="motDePasse" placeholder="Entrez votre mot de passe pour analyse">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Paramètres de confidentialité (1-10)</label>
+                    <input type="number" class="input-field" id="confidentialite" min="1" max="10" placeholder="Notez votre niveau (1=public, 10=privé)">
+                </div>
+                <br>
+                <button class="diagnostic-btn" onclick="lancerDiagnostic()">Lancer le diagnostic IA</button>
+                
+                <div id="resultat" class="resultat-container">
+                    <div class="resultat-titre" id="resultatTitre">Analyse en cours...</div>
+                    <div class="resultat-details" id="resultatDetails"></div>
+                    <div class="conseils-grid" id="conseilsGrid"></div>
+                </div>
+
+                <div id="scenarios" class="scenario-section" style="display: none;">
+                    <h3 class="scenario-titre">Que ferais-tu dans ces situations ?</h3>
+                    <div style="margin-bottom: 15px;">
+                        <strong>Scénario 1:</strong> Tu reçois un SMS : "Votre compte bancaire est bloqué, cliquez ici pour débloquer"
+                    </div>
+                    <div class="scenario-buttons">
+                        <button class="scenario-btn" onclick="reponseScenario(1, 'clique')">Je clique sur le lien</button>
+                        <button class="scenario-btn" onclick="reponseScenario(1, 'ignore')">J'ignore le message</button>
+                        <button class="scenario-btn" onclick="reponseScenario(1, 'verifie')">Je vérifie auprès de ma banque</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" style="border-top: 1px solid #e0e0e0; padding: 25px 0; font-size: 13px; color: #777; margin-top: 40px; background-color: #fff;">
+        <div class="container text-center">
+            <div>© 2025 Plateforme IA & Éducation en Afrique - Jeunesse, Intelligence Artificielle et Numérique pour une éducation critique, inclusive et responsable</div>
+        </div>
+    </footer>
+
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ✅ ANALYSE PRÉCISE ET DÉTERMINISTE - AUCUN hasards
+        function lancerDiagnostic() {
+            const mdp = document.getElementById('motDePasse').value;
+            const conf = parseInt(document.getElementById('confidentialite').value) || 0;
+            const btn = document.querySelector('.diagnostic-btn');
+            const resultat = document.getElementById('resultat');
+
+            if (!mdp || mdp.length < 3) {
+                alert('Veuillez entrer un mot de passe valide pour analyse.');
+                return;
+            }
+
+            // États d'interface
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Analyse en cours...';
+            resultat.style.display = 'block';
+            document.getElementById('resultatTitre').textContent = 'Analyse en cours...';
+
+            // Simulation temps de calcul (2s)
+            setTimeout(() => {
+                const diagnostic = analyserSecuritePrecis(mdp, conf);
+                afficherResultatPrecis(diagnostic);
+                document.getElementById('scenarios').style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = 'Nouveau diagnostic';
+                resultat.scrollIntoView({ behavior: 'smooth' });
+            }, 2000);
+        }
+
+        // 🔍 ANALYSE PRÉCISE ET DÉTERMINISTE (100% reproductible)
+        function analyserSecuritePrecis(mdp, conf) {
+            let mdpScore = 0;
+            const mdpLower = mdp.toLowerCase();
+
+            // 1. LONGUEUR (30 points max)
+            if (mdp.length >= 16) mdpScore += 30;
+            else if (mdp.length >= 12) mdpScore += 25;
+            else if (mdp.length >= 8) mdpScore += 15;
+            else mdpScore += 5;
+
+            // 2. CARACTÈRES DIVERS (40 points max)
+            if (/[a-z]/.test(mdp) && mdp.length > /[a-z]/g.exec(mdp).length * 2) mdpScore += 12; // Minuscules variées
+            if (/[A-Z]/.test(mdp)) mdpScore += 12; // Majuscules
+            if (/\d/.test(mdp)) mdpScore += 8; // Chiffres
+            if (/[^a-zA-Z0-9]/.test(mdp)) mdpScore += 8; // Symboles
+
+            // 3. PENALITÉS MOT DE PASSE FAIBLES (-40 points max)
+            const motsFaibles = [
+                'password', '123456', '123456789', 'admin', 'motdepasse', 'qwerty',
+                'azerty', 'login', 'user', 'test', 'demo', 'root'
+            ];
+            const mdpParts = mdpLower.match(/\b\w{3,}\b/g) || [];
+            mdpParts.forEach(part => {
+                if (motsFaibles.includes(part)) mdpScore -= 25;
+            });
+
+            // 4. SÉQUENCES PRÉVISIBLES
+            if (/123|456|789|abc|def|ghi|jkl/g.test(mdpLower)) mdpScore -= 15;
+            if (mdp === mdp.toLowerCase() || mdp === mdp.toUpperCase()) mdpScore -= 10;
+
+            // CORRECTION : Score entre 0 et 100
+            mdpScore = Math.max(0, Math.min(100, mdpScore));
+
+            // 5. CONFIDENTIALITÉ (0-100)
+            const confScore = Math.min(100, conf * 10);
+
+            // SCORE GLOBAL PONDERÉ
+            const totalScore = Math.round((mdpScore * 0.7 + confScore * 0.3));
+
+            // CLASSIFICATION PRÉCISE
+            let niveau, titre, couleur;
+            if (totalScore >= 85) {
+                niveau = 'securise'; titre = 'Sécurité EXCELLENTE'; couleur = '#28a745';
+            } else if (totalScore >= 65) {
+                niveau = 'moyen'; titre = 'Sécurité ACCEPTABLE'; couleur = '#ffc107';
+            } else {
+                niveau = 'faible'; titre = 'Sécurité INSUFFISANTE'; couleur = '#dc3545';
+            }
+
+            return {
+                niveau, titre, couleur, totalScore, mdpScore, confScore,
+                details: genererDetailsPrecis(mdp, conf, mdpScore),
+                conseils: genererConseilsPrecis(mdpScore, confScore, niveau, mdp)
+            };
+        }
+
+        // 📝 DÉTAILS PRÉCIS
+        function genererDetailsPrecis(mdp, conf, mdpScore) {
+            const longueur = mdp.length;
+            const hasLower = /[a-z]/.test(mdp);
+            const hasUpper = /[A-Z]/.test(mdp);
+            const hasDigits = /\d/.test(mdp);
+            const hasSymbols = /[^a-zA-Z0-9]/.test(mdp);
+
+            return `
+                <strong>Analyse mot de passe (${Math.round(mdpScore)}%) :</strong><br>
+                • Longueur: ${longueur} caractères ${longueur >= 12 ? '✓' : '✗'}<br>
+                • Minuscules: ${hasLower ? '✓' : '✗'}<br>
+                • Majuscules: ${hasUpper ? '✓' : '✗'}<br>
+                • Chiffres: ${hasDigits ? '✓' : '✗'}<br>
+                • Symboles: ${hasSymbols ? '✓' : '✗'}<br>
+                <strong>Confidentialité: ${conf}/10 (${Math.round(conf*10)}%)</strong>
+            `;
+        }
+
+        // 💡 CONSEILS PERSONNALISÉS PRÉCIS
+        function genererConseilsPrecis(mdpScore, confScore, niveau, mdp) {
+            const conseils = [];
+
+            // CONSEILS MOT DE PASSE
+            if (mdpScore < 40) {
+                conseils.push("CHANGEZ IMMÉDIATEMENT votre mot de passe. Il est extrêmement faible et facilement piratable.");
+            } else if (mdpScore < 60) {
+                conseils.push("Renforcez votre mot de passe: ajoutez majuscules, chiffres ET symboles. Minimum 12 caractères.");
+            } else if (mdpScore < 80) {
+                conseils.push("Bon mot de passe mais améliorable: ajoutez plus de diversité (symboles, longueur).");
+            }
+
+            // CONSEILS CONFIDENTIALITÉ
+            if (confScore < 50) {
+                conseils.push("Passez en mode PRIVÉ sur tous vos réseaux sociaux. Désactivez la géolocalisation.");
+            } else if (confScore < 80) {
+                conseils.push("Améliorez vos paramètres: vérifiez les publications publiques et amis inconnus.");
+            }
+
+            // BONNES PRATIQUES OBLIGATOIRES
+            conseils.push("Activez l'authentification à 2 facteurs (2FA) sur TOUS vos comptes importants.");
+            conseils.push("N'utilisez JAMAIS le même mot de passe sur plusieurs sites.");
+            conseils.push("Utilisez un gestionnaire de mots de passe (Bitwarden, LastPass).");
+
+            return conseils;
+        }
+
+        // 📊 AFFICHAGE PRÉCIS
+        function afficherResultatPrecis(diagnostic) {
+            const resultat = document.getElementById('resultat');
+            resultat.className = `resultat-container resultat-${diagnostic.niveau}`;
+            document.getElementById('resultatTitre').textContent = diagnostic.titre;
+            document.getElementById('resultatTitre').style.color = diagnostic.couleur;
+            document.getElementById('resultatDetails').innerHTML = diagnostic.details;
+
+            const grid = document.getElementById('conseilsGrid');
+            grid.innerHTML = diagnostic.conseils.map((conseil, index) => 
+                `<div class="conseil-item">${index + 1}. ${conseil}</div>`
+            ).join('');
+        }
+
+        // 🎮 SCÉNARIOS
+        function reponseScenario(numero, choix) {
+            let feedback = '';
+            if (numero === 1) {
+                if (choix === 'clique') {
+                    feedback = 'ERREUR CRITIQUE ! C\'est du PHISHING. Jamais cliquer sur des liens suspects dans les SMS.';
+                } else if (choix === 'ignore') {
+                    feedback = 'Correct. Ignorer est sûr, mais une vérification est encore mieux.';
+                } else {
+                    feedback = 'PARFAIT ! Toujours contacter directement la source officielle pour vérifier.';
+                }
+            }
+            alert(feedback);
+        }
+
+        // Navigation sticky
+        document.addEventListener('DOMContentLoaded', function () {
+            var header = document.querySelector('.header.element_to_stick');
+            if (header) {
+                function onScroll() {
+                    if (window.scrollY > 50) {
+                        header.classList.add('sticky');
+                    } else {
+                        header.classList.remove('sticky');
+                    }
+                }
+                onScroll();
+                window.addEventListener('scroll', onScroll);
+            }
+        });
+    </script>
+</body>
+</html>

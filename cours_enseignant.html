@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Profil Enseignant - Ressources Word</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cityshops.fr/themes/foogra/css/bootstrap_customized.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #89b3f3; font-family: 'Poppins', sans-serif; }
+        .main-wrapper { padding: 40px 0; max-width: 600px; margin: 0 auto; }
+
+        /* Carte Profil */
+        .teacher-card {
+            background: #ffffff; border-radius: 12px; padding: 30px;
+            text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef0f2; margin-bottom: 30px;
+        }
+        .avatar-img { width: 90px; height: 90px; border-radius: 50%; border: 3px solid #2196f3; margin-bottom: 15px; }
+        .teacher-name { font-size: 20px; font-weight: 700; color: #121921; margin: 0; }
+        .teacher-profession { font-size: 13px; color: #2196f3; font-weight: 600; text-transform: uppercase; margin-bottom: 20px; }
+        
+        .btn-follow {
+            width: 100%; background-color: #2196f3; color: #fff; padding: 12px;
+            border-radius: 8px; font-weight: 600; border: none; cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Articles */
+        .section-title { font-size: 15px; font-weight: 700; color: #65676b; margin-bottom: 15px; text-transform: uppercase; }
+        
+        .post-article {
+            background: white; border-radius: 10px; padding: 20px;
+            margin-bottom: 20px; border: 1px solid #dddfe2;
+        }
+        .post-article h3 { font-size: 17px; font-weight: 700; color: #1c1e21; margin-bottom: 10px; }
+        .post-article p { font-size: 14px; color: #4b4f56; margin-bottom: 15px; }
+
+        /* Zone Word Document */
+        .download-zone {
+            background: #f0f4f8; border: 1px solid #d1d9e0;
+            padding: 15px; border-radius: 8px; margin-top: 10px;
+        }
+        .file-type-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: #2b579a; color: white; padding: 3px 8px;
+            border-radius: 4px; font-size: 11px; margin-bottom: 10px;
+        }
+        
+        .input-group-custom { display: flex; gap: 8px; flex-wrap: wrap; }
+        
+        .url-input {
+            flex-grow: 1; font-size: 13px; padding: 8px 12px;
+            border: 1px solid #cbd5e0; border-radius: 6px;
+            background: #fff; color: #4a5568; min-width: 200px;
+        }
+
+        .btn-save {
+            background-color: #2b579a; color: white; border: none;
+            padding: 8px 18px; border-radius: 6px; font-size: 13px;
+            font-weight: 600; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-save:hover { background-color: #1e3e6d; box-shadow: 0 2px 8px rgba(43, 87, 154, 0.4); }
+    </style>
+</head>
+
+<body>
+
+    <div class="container main-wrapper">
+        
+        <div class="teacher-card">
+            <img src="https://ui-avatars.com/api/?name=Dr+Diallo&background=2196f3&color=fff" class="avatar-img">
+            <h2 class="teacher-name">Dr. Mamadou Diallo</h2>
+            <p class="teacher-profession">Mathématiques & IA</p>
+            
+        </div>
+
+        <h2 class="section-title">Documents Word Partagés</h2>
+
+        <div class="post-article">
+            <h3>Support de Cours : Logique Mathématique</h3>
+            <p>Téléchargez le support complet au format Word pour pouvoir l'éditer et ajouter vos propres notes de révision.</p>
+            
+            <div class="download-zone">
+                <div class="file-type-badge"><i class="fas fa-file-word"></i> Microsoft Word</div>
+                <div class="input-group-custom">
+                    <input type="text" class="url-input" value="https://votre-ecole.com/ressources/logique-L1.docx" readonly>
+                    
+                    <button class="btn-save" onclick="saveWordFile('logique-L1.docx')">
+                        <i class="fas fa-download"></i> Sauvegarder .docx
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="post-article">
+            <h3>Modèle de Rapport de Stage</h3>
+            <p>Voici le canevas Word obligatoire pour la rédaction de vos rapports de fin de cycle.</p>
+            
+            <div class="download-zone">
+                <div class="file-type-badge"><i class="fas fa-file-word"></i> Microsoft Word</div>
+                <div class="input-group-custom">
+                    <input type="text" class="url-input" value="https://votre-ecole.com/ressources/modele-rapport.docx" readonly>
+                    
+                    <button class="btn-save" onclick="saveWordFile('modele-rapport.docx')">
+                        <i class="fas fa-download"></i> Sauvegarder .docx
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function saveWordFile(fileName) {
+            // Simulation du téléchargement
+            alert("Le document Word '" + fileName + "' est en cours de téléchargement sur votre appareil.");
+            
+            // Note technique : En production, vous utiliseriez :
+            // window.location.href = "votre_url_de_fichier.docx";
+        }
+    </script>
+
+</body>
+</html>

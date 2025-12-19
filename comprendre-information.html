@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Comprendre l'information - Plateforme IA & Éducation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/bootstrap_customized.css?v=1604657945" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/home.css" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/detail-page-delivery.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cityshops.fr/themes/foogra/css/magnific-popup.css">
+    <link href="https://cityshops.fr/themes/foogra/css/custom.css?v=1605863991" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/style_v2.css?v=1750350327" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/custom_v2.css?v=1607500957" rel="stylesheet">
+
+<style>
+/* Corps général */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    padding: 120px 20px 20px 20px; /* top = hauteur de la navbar + marge */
+    background: #f1f3f3;
+    color: #121921;
+}
+header{
+    background-color: #ccc;
+}
+/* Textarea & bouton */
+textarea {
+    width: 100%;
+    height: 180px;
+    padding: 15px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: vertical;
+}
+
+button {
+    padding: 12px 25px;
+    background-color: #ba9570;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+button:hover {
+    background-color: #b0a79f;
+}
+
+/* Résultat */
+.result {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+.section-title {
+    font-weight: 700;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ff7b00;
+}
+ul {
+    padding-left: 20px;
+}
+ul li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+/* Navbar scroll */
+.header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 999;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.header.scrolled {
+    background-color: #fff !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.header.scrolled a {
+    color: #121921 !important;
+}
+.header.sticky #logo img {
+    height: 40px !important;
+}
+h2{
+    
+}
+</style>
+
+</head>
+
+<body>
+    <header class="header clearfix element_to_stick">
+        <div class="container container-cus">
+            <div id="logo">
+                <a href="index.html">
+                    <img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_normal">
+                    <img src="https://i.imgur.com/9wJ3TPY.png" height="50px" width="auto" alt="" class="logo_sticky">
+                </a>
+            </div>
+            <a href="#0" class="open_close">
+                <i class="icon_menu"></i><span>Menu</span>
+            </a>
+            <nav class="main-menu" data-nav="1">
+                <div id="header_menu" style="background-color: #121921;">
+                    <a href="#0" class="open_close">
+                        <i class="icon_close"></i><span>Menu</span>
+                    </a>
+                </div>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li class="submenu">
+                        <a href="#0" class="show-submenu">Catégories</a>
+                        <ul>
+                            <li><a href="comprendre-information.html">Comprendre l'information</a></li>
+                            <li><a href="fakes-news.html">Reconnaître les fakes news</a></li>
+                            <li><a href="verifier-sources.html">Vérifier les sources</a></li>
+                            <li><a href="ia-medias.html">Intelligence artificielle &amp; médias</a></li>
+                            <li><a href="reseaux-desinformation.html">Réseaux sociaux &amp; désinformation</a></li>
+                            <li><a href="securite-ethique.html">Sécurité numérique &amp; éthique</a></li>
+                            <li><a href="exercices-quizz.html">Exercices &amp; quizz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="inscription.html">Poster des cours</a></li>
+                    <li><a href="login.html" style="background-color: #2196f3; color: white; padding: 5px 12px; border-radius: 4px; font-size: 14px;">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            </div>
+    </section>
+
+   <h2 >Résumé Intelligent & Analyse Critique</h2>
+
+<textarea id="article-input" placeholder="Collez ici votre article..."></textarea>
+<button onclick="analyzeArticle()">Analyser l'article</button>
+
+<div class="result" id="summary-result">
+    <div class="section-title">Résumé :</div>
+    <p id="summary-text"></p>
+
+    <div class="section-title">Faits :</div>
+    <ul id="facts-list"></ul>
+
+    <div class="section-title">Opinions :</div>
+    <ul id="opinions-list"></ul>
+
+    <div class="section-title">Intentions :</div>
+    <ul id="intentions-list"></ul>
+</div>
+<script>
+function analyzeArticle() {
+    const text = document.getElementById('article-input').value;
+    if (!text) {
+        alert("Veuillez coller un article à analyser !");
+        return;
+    }
+
+    const sentences = text.match(/[^\.!\?]+[\.!\?]+/g) || [];
+
+    // --- Résumé simple basé sur longueur et mots clés ---
+    const keywords = ['selon', 'scientifiques', 'explorateurs', 'observé', 'rapport', 'données'];
+    const scored = sentences.map(s => {
+        let score = s.length; // base sur la longueur
+        keywords.forEach(k => {
+            if (s.toLowerCase().includes(k)) score += 5;
+        });
+        return {sentence: s.trim(), score};
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const summary = scored.slice(0, Math.min(3, scored.length)).map(s => s.sentence).join(' ');
+
+    document.getElementById('summary-text').textContent = summary;
+
+    // --- Identifier Faits ---
+    const facts = sentences.filter(s => {
+        const lower = s.toLowerCase();
+        return /\d/.test(s) || /selon|rapport|scientifiques|observé|données/.test(lower);
+    });
+
+    const factsList = document.getElementById('facts-list');
+    factsList.innerHTML = '';
+    facts.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        factsList.appendChild(li);
+    });
+
+    // --- Identifier Opinions ---
+    const opinions = sentences.filter(s => {
+        const lower = s.toLowerCase();
+        return /devrait|il semble|certaines sources|affirment|mystérieuses/.test(lower);
+    });
+
+    const opinionsList = document.getElementById('opinions-list');
+    opinionsList.innerHTML = '';
+    opinions.forEach(o => {
+        const li = document.createElement('li');
+        li.textContent = o;
+        opinionsList.appendChild(li);
+    });
+
+    // --- Identifier Intentions ---
+    const intentions = [];
+    if (/convaincre/.test(text.toLowerCase())) intentions.push('Convaincre le lecteur');
+    if (/informer|découvrir|révéler/.test(text.toLowerCase())) intentions.push('Informer le lecteur');
+    if (/alerter|prévenir/.test(text.toLowerCase())) intentions.push('Alerter le lecteur');
+    if (intentions.length === 0) intentions.push('Non détectée');
+
+    const intentionsList = document.getElementById('intentions-list');
+    intentionsList.innerHTML = '';
+    intentions.forEach(i => {
+        const li = document.createElement('li');
+        li.textContent = i;
+        intentionsList.appendChild(li);
+    });
+}
+</script>
+
+</body>
+
+</html>
+

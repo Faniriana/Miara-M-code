@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Exercices & quizz - Plateforme IA & Éducation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/bootstrap_customized.css?v=1604657945" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/home.css" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/detail-page-delivery.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cityshops.fr/themes/foogra/css/magnific-popup.css">
+    <link href="https://cityshops.fr/themes/foogra/css/custom.css?v=1605863991" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/style_v2.css?v=1750350327" rel="stylesheet">
+    <link href="https://cityshops.fr/themes/foogra/css/custom_v2.css?v=1607500957" rel="stylesheet">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #9ab1d2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.quiz-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 420px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+#question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.answer-btn {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #e5e7eb;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.answer-btn:hover {
+    background: #93c5fd;
+}
+
+#next-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: none;
+}
+
+#progress {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #475569;
+}
+
+#result {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>🧠 Quiz – Littératie Médiatique</h1>
+    <div id="progress"></div>
+    <div id="question"></div>
+
+    <div id="answers">
+        <button class="answer-btn" onclick="selectAnswer(0)"></button>
+        <button class="answer-btn" onclick="selectAnswer(1)"></button>
+        <button class="answer-btn" onclick="selectAnswer(2)"></button>
+        <button class="answer-btn" onclick="selectAnswer(3)"></button>
+    </div>
+
+    <button id="next-btn" onclick="nextQuestion()">Question suivante</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const quiz = [
+    {
+        question: "Quelle est la meilleure façon de vérifier une information en ligne ?",
+        answers: ["La partager", "Vérifier plusieurs sources fiables", "Croire le titre", "Lire les commentaires"],
+        correct: 1
+    },
+    {
+        question: "Une fake news est :",
+        answers: ["Une information officielle", "Une publicité", "Une information fausse ou trompeuse", "Un message privé"],
+        correct: 2
+    },
+    {
+        question: "Quel est un signe d'une source fiable ?",
+        answers: ["Pas d’auteur", "Source inconnue", "Auteur et date visibles", "Titre choquant"],
+        correct: 2
+    },
+    {
+        question: "Pourquoi faut-il vérifier les images en ligne ?",
+        answers: ["Elles sont toujours vraies", "Elles peuvent être modifiées", "Elles sont gratuites", "Elles sont jolies"],
+        correct: 1
+    },
+    {
+        question: "Quel outil aide à vérifier une image ?",
+        answers: ["WhatsApp", "Recherche inversée", "TikTok", "Bluetooth"],
+        correct: 1
+    },
+    {
+        question: "Quel comportement est responsable sur les réseaux sociaux ?",
+        answers: ["Partager sans lire", "Insulter", "Vérifier avant de partager", "Suivre tout le monde"],
+        correct: 2
+    },
+    {
+        question: "L’intelligence artificielle peut aider l’éducation en :",
+        answers: ["Désinformant", "Personnalisant l’apprentissage", "Remplaçant les élèves", "Interdisant Internet"],
+        correct: 1
+    },
+    {
+        question: "Pourquoi l’esprit critique est important ?",
+        answers: ["Pour croire tout", "Pour analyser l’information", "Pour éviter l’école", "Pour copier"],
+        correct: 1
+    },
+    {
+        question: "Quel est un risque du numérique ?",
+        answers: ["Apprendre vite", "Accès à l’info", "Désinformation", "Communication"],
+        correct: 2
+    },
+    {
+        question: "Partager une info fausse peut :",
+        answers: ["Aider l’éducation", "Créer des problèmes", "Être sans effet", "Être obligatoire"],
+        correct: 1
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answerBtns = document.querySelectorAll(".answer-btn");
+const nextBtn = document.getElementById("next-btn");
+const resultEl = document.getElementById("result");
+const progressEl = document.getElementById("progress");
+
+loadQuestion();
+
+function loadQuestion() {
+    const q = quiz[currentQuestion];
+    progressEl.textContent = `Question ${currentQuestion + 1} / 10`;
+    questionEl.textContent = q.question;
+
+    answerBtns.forEach((btn, index) => {
+        btn.textContent = q.answers[index];
+        btn.disabled = false;
+        btn.style.background = "#e5e7eb";
+    });
+
+    nextBtn.style.display = "none";
+}
+
+function selectAnswer(index) {
+    const correctIndex = quiz[currentQuestion].correct;
+
+    if (index === correctIndex) {
+        score++;
+        answerBtns[index].style.background = "#86efac";
+    } else {
+        answerBtns[index].style.background = "#fca5a5";
+        answerBtns[correctIndex].style.background = "#86efac";
+    }
+
+    answerBtns.forEach(btn => btn.disabled = true);
+    nextBtn.style.display = "block";
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < quiz.length) loadQuestion();
+    else showResult();
+}
+
+function showResult() {
+    let stars = "⭐".repeat(score);
+    let level = "";
+
+    if (score >= 9) level = "Expert 🏆";
+    else if (score >= 7) level = "Avancé 💡";
+    else if (score >= 5) level = "Intermédiaire 📘";
+    else level = "Débutant 🌱";
+
+    document.getElementById("answers").style.display = "none";
+    questionEl.style.display = "none";
+    progressEl.style.display = "none";
+    nextBtn.style.display = "none";
+
+    resultEl.innerHTML = `
+        <h2>Résultat final</h2>
+        <p><strong>Note :</strong> ${score} / 10</p>
+        <p><strong>Étoiles :</strong> ${stars}</p>
+        <p><strong>Niveau :</strong> ${level}</p>
+    `;
+}
+</script>
+
+</body>
+
+</html>
+
